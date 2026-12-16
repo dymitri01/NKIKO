@@ -76,24 +76,12 @@ export default function Sidebar() {
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: 1.5, pb: 3.5 }}>
         <Box
-          sx={{
-            width: 36,
-            height: 36,
-            borderRadius: '10px',
-            bgcolor: 'primary.main',
-            color: 'background.default',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontWeight: 700,
-            fontFamily: 'Georgia, serif',
-          }}
+          component="img"
+          src="/sidebar.svg"
+          alt="NKIKO"
+          sx={{ display: 'block', width: '100%', maxWidth: 216, height: 'auto' }}
         >
-          N
         </Box>
-        <Typography variant="h6" sx={{ fontWeight: 700, color: 'primary.dark' }}>
-          NKIKO
-        </Typography>
       </Box>
 
       <List sx={{ display: 'flex', flexDirection: 'column', gap: 0.5 }}>
