@@ -8,6 +8,7 @@ pillow==12.3.0
 psycopg2-binary==2.9.12
 PyJWT==2.15.1
 gunicorn==23.0.0
+dj-database-url==3.0.1
 python-decouple==3.8
 reportlab==5.0.1
 sqlparse==0.6.0
