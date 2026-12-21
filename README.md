@@ -55,12 +55,41 @@ bille.
 | Backend | Python, Django, Django REST Framework |
 | Authentification API | Simple JWT |
 | Base de données en développement | SQLite |
+| Base de données conteneurisée | PostgreSQL |
+| Conteneurisation | Docker et Docker Compose |
 | Génération des documents | ReportLab |
 
-Docker et PostgreSQL font partie des prochaines étapes du projet; ils ne sont
-pas encore configurés. Le déploiement public est également à venir. La
-configuration actuelle est destinée au développement local, pas à un usage
-de production.
+La pile peut être exécutée avec Docker Compose en utilisant trois conteneurs :
+PostgreSQL pour les données, Django/Gunicorn pour l'API et Nginx pour servir
+le frontend React. Docker permet ainsi de reproduire le même environnement
+backend, base de données et interface sur un autre poste.
+
+## Docker
+
+Copie le modèle d'environnement puis remplace les valeurs factices :
+
+```bash
+cp .env.example .env
+```
+
+Puis démarre toute la pile :
+
+```bash
+docker compose up --build -d
+```
+
+Les services sont disponibles sur :
+
+- Frontend : `http://localhost:5173`
+- API Django : `http://localhost:8000`
+- PostgreSQL : port `5432`
+
+Arrête les conteneurs avec `docker compose down`. Pour supprimer aussi les
+ données PostgreSQL créées dans Docker, utilise `docker compose down -v`.
+
+Le déploiement public est également à venir. Les fichiers actuels restent
+adaptés à un environnement de développement reproductible, pas à un usage
+de production exposé sur Internet.
 
 ## Lancer le projet en local
 
@@ -118,9 +147,9 @@ python manage.py test
 
 ## Prochaines étapes
 
-1. Conteneuriser le frontend et le backend avec Docker.
-2. Configurer PostgreSQL pour l'environnement conteneurisé.
-3. Préparer un déploiement accessible en ligne, sans achat de nom de domaine.
+1. Ajouter une gestion stricte des variables de production et des secrets.
+2. Préparer un déploiement accessible en ligne, sans achat de nom de domaine.
+3. Ajouter une CI/CD pour construire et vérifier les images automatiquement.
 
 Le dépôt sert de portfolio pour présenter un projet full-stack personnel,
 son architecture, ses règles métier et son évolution vers une application
